@@ -1,36 +1,79 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Apex Real Estate
 
-## Getting Started
+Premium real estate website + mini listing platform built with Next.js App Router, TypeScript, Tailwind CSS, Framer Motion, shadcn-style UI, Zustand, and React Hook Form + Zod.
 
-First, run the development server:
+## Stack
+
+- Next.js 14 (App Router)
+- React 18 + TypeScript
+- Tailwind CSS
+- Framer Motion
+- Lucide Icons
+- React Hook Form + Zod
+- shadcn-style Radix UI components (dialog, dropdown, tabs, accordion, sheet, select, slider)
+- Zustand (favorites + compare)
+- Embla Carousel
+- Sonner toasts
+
+## Run Locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Build
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm run start
+```
 
-## Learn More
+## Key Routes
 
-To learn more about Next.js, take a look at the following resources:
+- `/` Home
+- `/properties` Listings with advanced filters + grid/map toggle
+- `/properties/[slug]` Property details page
+- `/agents` Team
+- `/sell` Seller funnel (multi-step)
+- `/sell/success` Seller confirmation
+- `/inquiry` Buyer funnel (multi-step + reference + API save)
+- `/contact` Contact + map
+- `/blog` Resources
+- `/blog/[slug]` Single article
+- `/favorites` Saved listings
+- `/neighborhoods` Area guides
+- `/api/inquiries` Mock API endpoint
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Edit Content
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+All editable mock content is in `/data`:
 
-## Deploy on Vercel
+- `data/properties.ts` (16 listings)
+- `data/agents.ts`
+- `data/testimonials.ts`
+- `data/neighborhoods.ts`
+- `data/blog.ts`
+- `data/faqs.ts`
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Replace Images
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Update image URLs in `/data` files.
+- This project is configured for `images.unsplash.com` and `images.pexels.com` in `next.config.mjs`.
+
+## Replace Map + Contact
+
+- Contact map iframe: `app/contact/page.tsx`
+- Property map iframe: `app/properties/[slug]/page.tsx`
+- Brand phone/email/address/hours: `lib/theme.ts`
+
+## Deployment (Vercel)
+
+1. Push this repo to GitHub.
+2. Import the repo in Vercel.
+3. Framework preset: `Next.js`.
+4. Deploy.
+
+No extra environment variables are required for demo mode.
